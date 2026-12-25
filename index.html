@@ -3,554 +3,619 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pranav Tripathi | Engineering Portfolio</title>
+  <title>Pranav Tripathi Mechanical Engineering Portfolio</title>
+
+  <!-- GOOGLE FONTS: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Tech Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* --- CSS RESET & THEME VARIABLES --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     :root {
-      --bg: #f3f6fb; --surface: #fff; --text: #0f172a; --muted: #475569;
-      --border: #d4e0ef; --border-s: #adc2dc; --navy: #102a56; --blue: #1d4ed8;
-      --tint: #e8effc; --soft: #f4f7fd; --hdr-bg: rgba(255,255,255,.96);
-      --hero-bg: linear-gradient(180deg, #fff 0%, var(--soft) 100%);
-      --r: 4px; --rs: 2px;
-      --fh: 'Sora', sans-serif; --fs: 'Inter', sans-serif; --fm: 'Instrument Sans', monospace;
-    }
-    html[data-theme="dark"] {
-      --bg: #0b1120; --surface: #111827; --text: #e2e8f0; --muted: #94a3b8;
-      --border: #1e293b; --border-s: #334155; --navy: #f1f5f9; --blue: #60a5fa;
-      --tint: #1e293b; --soft: #0f172a; --hdr-bg: rgba(15,23,42,.95);
-      --hero-bg: linear-gradient(180deg, #111827 0%, #0f172a 100%);
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--fs); background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; overflow-x: hidden; transition: background .2s ease, color .2s ease; }
-    a { color: var(--text); text-decoration: none; }
-    a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      --bg: #f8fafc;
+      --bg-alt: #ffffff;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-accent: #cbd5e1;
+      --primary: #1e3a8a; /* Berkeley Blue */
+      --primary-light: #eff6ff;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
 
-    #bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60; background: linear-gradient(90deg, var(--navy), var(--blue)); pointer-events: none; }
-    header { position: sticky; top: 0; z-index: 30; background: var(--hdr-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(16,42,86,.05); }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
-    .hdr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 70px; flex-wrap: wrap; }
-    .brand { font-family: var(--fh); font-size: 1.2rem; font-weight: 700; color: var(--navy); letter-spacing: -.02em; }
-    .hdr-right { display: flex; align-items: center; gap: 1.75rem; margin-left: auto; }
-    .hdr-actions { display: flex; align-items: center; gap: .5rem; }
-    .nav { display: flex; gap: .3rem; }
-    .tab, .subtab, .btn, .close, .theme-btn { font-family: var(--fm); cursor: pointer; border-radius: var(--rs); transition: .15s ease; }
-    .tab { font-size: .85rem; font-weight: 500; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: .52rem 1.15rem; }
-    .tab:hover { color: var(--navy); background: var(--tint); border-color: var(--border-s); transform: translateY(-1px); }
-    .tab[aria-selected="true"] { background: var(--navy); color: var(--surface); border-color: var(--blue); box-shadow: inset 0 -2px 0 var(--blue); }
-    .theme-btn { font-size: .82rem; font-weight: 500; line-height: 1; color: var(--navy); background: var(--surface); border: 1px solid var(--border-s); padding: .52rem .9rem; display: inline-flex; align-items: center; justify-content: center; }
-    .theme-btn:hover { background: var(--tint); border-color: var(--border-s); transform: translateY(-1px); }
-
-    main { padding: 8rem 0 6rem; }
-    .panel { display: none; scroll-margin-top: 6.5rem; }
-    .panel.active { display: block; margin-top: 1.5rem; }
-
-    /* Replayable bubble-in on tab/page load only */
-    .glide {
-      opacity: 0;
-      transform: translate3d(var(--gx, 0px), 24px, 0) scale(.985);
-      transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
-    }
-    .glide.left { --gx: -14px; }
-    .glide.right { --gx: 14px; }
-    .glide.in { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-
-    .hero { display: grid; grid-template-columns: 1.35fr .65fr; gap: 3rem; align-items: center; background: var(--hero-bg); border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: var(--r); padding: 3.25rem; margin-bottom: 3rem; box-shadow: 0 10px 26px rgba(16,42,86,.06); }
-    .eye { font-family: var(--fm); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); font-weight: 600; margin-bottom: .75rem; }
-    h1 { font-family: var(--fh); font-size: clamp(2.25rem,4vw,3rem); line-height: 1.1; letter-spacing: -.03em; color: var(--navy); margin-bottom: .65rem; }
-    .role { font-size: 1.05rem; font-weight: 500; color: var(--muted); margin-bottom: 1.5rem; }
-    .blurb { font-size: 1rem; line-height: 1.75; margin-bottom: 2rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: .85rem; }
-    .btn { font-size: .85rem; font-weight: 500; padding: .7rem 1.35rem; display: inline-flex; align-items: center; background: var(--blue); color: #fff; border: 1px solid var(--blue); }
-    .btn:hover { background: var(--navy); border-color: var(--navy); color: var(--surface); text-decoration: none; transform: translateY(-1px); }
-    .btn.alt { background: var(--surface); color: var(--navy); border-color: var(--border-s); }
-    .btn.alt:hover { background: var(--tint); border-color: var(--blue); color: var(--navy); }
-
-    .shot { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; aspect-ratio: 4/5; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shot-box { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 1.5rem; font-family: var(--fm); font-size: .82rem; color: var(--muted); background: var(--soft); }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: var(--r); padding: 2.75rem 3rem; margin-bottom: 2.75rem; box-shadow: 0 10px 26px rgba(16,42,86,.06); }
-    .card h2 { font-family: var(--fh); font-size: 1.5rem; color: var(--navy); margin-bottom: 1.75rem; padding-bottom: .65rem; border-bottom: 1px solid var(--border); }
-
-    .skills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.75rem; }
-    .skills h3 { font-family: var(--fm); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin-bottom: .75rem; }
-    .tags, .courses { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .tag, .course { font-size: .82rem; font-weight: 500; color: var(--navy); background: var(--tint); border: 1px solid var(--border-s); border-radius: var(--rs); padding: .3rem .68rem; transition: .15s ease; }
-    .course { font-size: .92rem; padding: .58rem 1.05rem; }
-    .tag:hover, .course:hover {border-color: var(--border-s); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(16, 42, 86, .12);}
-
-    .bubbles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
-    .bubble { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; text-align: left; cursor: pointer; transition: .18s ease; display: flex; flex-direction: column; }
-    .bubble:hover, .bubble.active { border-color: var(--blue); box-shadow: 0 18px 36px rgba(16,42,86,.12); transform: translateY(-3px); }
-    .bubble.active { outline: 2px solid var(--blue); outline-offset: -2px; }
-    .bubble-media { width: 100%; height: 170px; background: var(--soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .bubble img { width: 100%; height: 170px; object-fit: contain; display: block; background: var(--soft); }
-    .fallback { width: 100%; min-height: 170px; display: grid; place-items: center; text-align: center; padding: .85rem; font-family: var(--fm); font-size: .75rem; color: var(--muted); background: var(--soft); }
-    .bubble-b { padding: .95rem 1rem; }
-    .bubble-t { font-family: var(--fh); font-size: 1rem; font-weight: 700; color: var(--navy); display: block; margin-bottom: .25rem; line-height: 1.25; }
-    .bubble-s { font-family: var(--fm); font-size: .73rem; color: var(--blue); line-height: 1.35; display: block; }
-
-    .detail { margin-top: 2.75rem; background: var(--surface); border: 1px solid var(--border-s); border-top: 4px solid var(--blue); border-radius: var(--r); padding: 2.5rem; box-shadow: 0 18px 36px rgba(16,42,86,.12); }
-    .detail-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
-    .detail-title-wrap { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
-    .detail-h h3 { font-family: var(--fh); font-size: 1.6rem; color: var(--navy); }
-    .detail-role { font-family: var(--fh); font-size: 1.15rem; font-weight: 600; color: var(--muted); }
-    .detail-desc { font-size: 1rem; color: var(--muted); margin-bottom: 1.25rem; }
-    .close { font-size: .8rem; background: var(--soft); color: var(--navy); border: 1px solid var(--border-s); padding: .45rem .9rem; flex-shrink: 0; }
-
-    .skills-section { padding-bottom: 1.5rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
-    .skills-label { font-family: var(--fh); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: .65rem; }
-    .skill-bar { display: flex; flex-wrap: wrap; gap: .55rem; }
-    .skill-pill { font-family: var(--fm); font-size: .82rem; font-weight: 500; color: var(--navy); background: var(--tint); border: 1px solid var(--border-s); border-radius: var(--rs); padding: .38rem .78rem; transition: .15s ease; }
-    .skill-pill:hover { border-color: var(--border-s); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(16, 42, 86, .12); }
-
-    .detail-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2rem; align-items: start; }
-    .pane-box { background: var(--soft); border: 1px solid var(--border); border-radius: var(--rs); overflow: hidden; display: flex; flex-direction: column; height: 480px; }
-    .pane-title { font-family: var(--fh); font-size: 1.2rem; font-weight: 700; color: var(--navy); padding: .9rem 1.35rem; background: var(--tint); border-bottom: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem; }
-    .pane-note { font-family: var(--fm); font-size: .8rem; font-weight: 500; color: var(--muted); }
-    .media-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1.15rem; display: flex; flex-direction: column; gap: 1.15rem; }
-    .mcard { flex-shrink: 0; border: 1px solid var(--border); border-radius: var(--rs); overflow: hidden; background: var(--surface); }
-    .mgroup { display: grid; gap: .6rem; padding: .65rem; background: var(--soft); }
-    .mgroup.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mgroup.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .mgroup img, .mcard > img { width: 100%; height: auto; min-height: 210px; max-height: 340px; object-fit: contain; display: block; background: var(--surface); border-radius: var(--rs); }
-    .mgroup video, .mcard > video { width: 100%; min-height: 210px; max-height: 320px; display: block; background: #0f172a; border-radius: var(--rs); }
-    .mcap { font-family: var(--fm); font-size: .74rem; color: var(--muted); padding: .55rem .75rem; border-top: 1px solid var(--border); background: var(--soft); }
-    .tech-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1.2rem 1.35rem; font-size: .92rem; line-height: 1.55; }
-    .tech-body ul { padding-left: 1.15rem; display: grid; gap: .55rem; }
-
-    .contact { display: flex; align-items: baseline; justify-content: space-between; gap: 1.75rem; overflow-x: auto; }
-    .contact div { flex: 0 0 auto; white-space: nowrap; }
-    .contact strong { display: block; font-family: var(--fm); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin-bottom: .35rem; }
-    .frame { width: 100%; height: 680px; border: 1px solid var(--border-s); border-radius: var(--rs); background: var(--soft); }
-
-    footer { text-align: center; padding: 1rem 0 2.5rem; font-family: var(--fm); font-size: .78rem; color: var(--muted); }
-
-    /* Phone Mode Layout */
-    @media (max-width: 600px) {
-      .wrap { padding: 0 1rem; }
-      .hdr { flex-direction: column; align-items: flex-start; gap: .65rem; padding: .85rem 0; }
-      .hdr-right { width: 100%; margin-left: 0; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
-      .nav { width: 100%; justify-content: space-between; }
-      .tab { flex: 1; text-align: center; padding: .48rem .5rem; font-size: .8rem; }
-      .hdr-actions { width: 100%; }
-      .theme-btn { flex: 1; font-size: .78rem; padding: .48rem .6rem; }
-      main { padding: 2rem 0 4rem; }
-      .hero, .card, .detail { padding: 1.5rem 1.25rem; }
-      .hero, .skills, .bubbles, .detail-split, .mgroup.cols-2, .mgroup.cols-3 { grid-template-columns: 1fr; }
-      .hero { gap: 1.75rem; }
-      .shot { max-width: 260px; margin: 0 auto; width: 100%; }
-      .pane-box { height: 380px; }
-      .contact { flex-direction: column; gap: 1rem; overflow-x: visible; }
-      .contact div { white-space: normal; }
-      .frame { height: 480px; }
+      --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
-    @media (max-width: 1024px) {
-      .bubbles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    @media (max-width: 900px) {
-      .skills { grid-template-columns: 1fr; }
-      .detail-split { grid-template-columns: 1fr; }
-      .pane-box { height: 400px; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
-    @media (max-width: 820px) {
-      main { padding: 6.5rem 0 5rem; }
-      .hero, .card { padding: 2rem; }
-      .hero { grid-template-columns: 1fr; }
-      .contact { flex-wrap: wrap; }
-      .mgroup.cols-3 { grid-template-columns: 1fr; }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
     }
-    @media (max-width: 560px) {
-      .bubbles { grid-template-columns: 1fr; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .glide { opacity: 1; transform: none; transition: none; }
-      #bar { display: none; }
+
+    /* --- HEADER / HERO --- */
+    header {
+      padding: 4.5rem 0 3.5rem;
+      background: linear-gradient(180deg, #edf2f7 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 2.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 1.125rem;
+      color: var(--primary);
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .contact-links {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      text-align: right;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .contact-links .resume-btn {
+      color: var(--accent);
+      font-weight: normal;
+      background: none;
+      padding: 0;
+      border: none;
+      display: inline;
+    }
+
+    .contact-links .resume-btn:hover {
+      background-color: #dbeafe;
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    /* --- SUMMARY & SKILLS SECTION --- */
+    .intro-section {
+      padding: 3rem 0;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-summary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 2.25rem;
+      max-width: 920px;
+      border-left: 4px solid var(--accent);
+      padding: 0.5rem 0 0.5rem 1.25rem;
+      background: linear-gradient(90deg, var(--primary-light) 0%, transparent 100%);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .skill-group h3 {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* DYNAMIC SKILL TAG HOVER EFFECT */
+    .tag {
+      font-size: 0.8125rem;
+      background: #ffffff;
+      border: 1px solid var(--border-accent);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 500;
+      cursor: default;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tag:hover {
+      background-color: var(--primary-light);
+      border-color: #93c5fd;
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12);
+    }
+
+    /* --- PROJECTS SECTION --- */
+    .projects-header {
+      padding: 3.5rem 0 1.5rem;
+    }
+
+    .projects-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      position: relative;
+      display: inline-block;
+    }
+
+    .projects-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 40%;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* PROJECT CARD ENHANCEMENTS */
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    /* ALTERNATING DESKTOP LAYOUT */
+    @media (min-width: 768px) {
+      .project-card {
+        grid-template-columns: 1fr 1fr;
+        align-items: center; /* Vertically centers the text and images */
+      }
+
+      /* Card 1, 3, 5: Media on Left, Text on Right */
+      .project-card:nth-of-type(odd) .project-media {
+        order: 1;
+      }
+      .project-card:nth-of-type(odd) .project-info {
+        order: 2;
+      }
+
+      /* Card 2, 4, 6: Text on Left, Media on Right */
+      .project-card:nth-of-type(even) .project-media {
+        order: 2;
+      }
+      .project-card:nth-of-type(even) .project-info {
+        order: 1;
+      }
+    }
+
+    .project-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .project-role {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      border: 1px solid #dbeafe;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+
+    .project-bullets {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .project-bullets li {
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .project-media {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .media-container {
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .media-container:hover {
+      border-color: #cbd5e1;
+    }
+
+    .media-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .placeholder-box {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      border: 1px dashed var(--border-accent);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .image-caption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      padding: 4rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .contact-links {
+        text-align: left;
+      }
+      .project-card {
+        padding: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div id="bar" aria-hidden="true"></div>
+
+  <!-- HEADER / HERO -->
   <header>
-    <div class="wrap hdr">
-      <span class="brand">Pranav Tripathi • Engineering Portfolio</span>
-      <div class="hdr-right">
-        <nav class="nav" role="tablist">
-          <button class="tab" role="tab" aria-selected="true" data-tab="home">Home</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="projects">Projects</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="info">Info</button>
-        </nav>
-        <div class="hdr-actions">
-          <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle dark mode">Dark Mode</button>
-        </div>
+    <div class="container header-content">
+      <div>
+        <h1>Pranav Tripathi</h1>
+        <p class="subtitle">UC Berkeley | Class of 2028 | Regents' & Chancellor's Scholar<br>Mechanical Engineering, EECS, and Music</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:pranav_trip@berkeley.edu">pranav_trip@berkeley.edu</a>
+        <a href="https://linkedin.com/in/pranav-trip" target="_blank">linkedin.com/in/pranav-trip</a>
+        <a href="UCB_PT_Resume_Fall_26.pdf" target="_blank" class="resume-btn">View my Resume</a>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="panel active" id="panel-home" role="tabpanel">
-      <div class="hero glide">
-        <div>
-          <h1>Pranav Tripathi</h1>
-          <p class="role">UC Berkeley Mechanical Engineering • Regents’ & Chancellor’s Scholar</p>
-          <p class="blurb">Hi! I'm Pranav, a mechanical engineer at UC Berkeley. My interests are in mechanical design optimization, robotic manipulation, and autonomous perception. At Berkeley I work as an engineering consultant and researcher, while also pursuing various intern roles and my own inventions.<br><br>Feel free to look through this page to learn about my projects, skills, and to get in touch if you would like to talk!</p>
-          <div class="actions">
-            <button class="btn" type="button" onclick="setTab('projects')">View Projects</button>
-            <button class="btn alt" type="button" onclick="setTab('info')">Resume & Info</button>
-          </div>
-        </div>
-        <div class="shot" id="shot">
-          <img src="headshot.png" alt="Pranav Tripathi" onerror="this.outerHTML='<div class="shot-box">[ Add headshot.jpg ]</div>
-        </div>
+  <!-- SUMMARY & SKILLS -->
+  <section class="intro-section">
+    <div class="container">
+
+      <!-- Summary Bio -->
+      <div class="about-summary">
+        I am a student at UC Berkeley, majoring in mechanical engineering, and minoring in electrical engineering/computer science (EECS) and music. My interests are primarily in mechanical design optimization and autonomous robotic perception and control. At Berkeley I am an engineering consultant and robotics researcher, and I am concurrently working on my robotics startup, Frostbyte. Read below to learn about my skills and experience!
       </div>
 
-      <div class="card glide left">
-        <h2>Engineering Skills</h2>
-        <div class="skills">
-          <div><h3>Mechanical</h3><div class="tags"><span class="tag">3D Design & Sims</span><span class="tag">Rapid Prototyping</span><span class="tag">DFMA & Precision Machining</span><span class="tag">GD&T</span></div></div>
-          <div><h3>Programming & Electronics</h3><div class="tags"><span class="tag">Python, MATLAB, C++, Java</span><span class="tag">GitHub</span><span class="tag">Sensor Integration</span><span class="tag">Data Filtering</span></div></div>
-          <div><h3>Robotics</h3><div class="tags"><span class="tag">Controls (PID, SLAM, LQR)</span><span class="tag">ROS2</span><span class="tag">OpenCV</span><span class="tag">Robot Kinematics</span></div></div>
-        </div>
-      </div>
-
-      <div class="card glide right">
-        <h2>Relevant Coursework</h2>
-        <div class="courses">
-          <span class="course">SolidWorks CAD/CAM</span><span class="course">Python and MATLAB</span><span class="course">Data Structures</span>
-          <span class="course">Internet of Things</span><span class="course">Physics (Mechanics)</span><span class="course">Multivariable Calculus</span>
-          <span class="course">Linear Algebra & Differential Equations</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-projects" role="tabpanel">
-      <div class="card glide"><h2>Featured Engineering Projects</h2><p class="blurb" style="margin:0;color:var(--muted)">Select a project below to view more about my skills and contributions.</p></div>
-      <div class="bubbles glide left" id="bubbles"></div>
-      <div class="detail" id="detail" hidden>
-        <div class="detail-h">
-          <div class="detail-title-wrap">
-            <h3 id="d-title"></h3>
-            <span class="detail-role" id="d-role"></span>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Mechanical Design & FEA</h3>
+          <div class="tag-container">
+            <span class="tag">SolidWorks</span>
+            <span class="tag">Fusion360</span>
+            <span class="tag">OnShape</span>
+            <span class="tag">FEA & Topology</span>
+            <span class="tag">GD&T/Drawings</span>
+            <span class="tag">DFM & DFA</span>
+            <span class="tag">Precision Machining</span>
           </div>
-          <button class="close" type="button" id="close">Close</button>
         </div>
-        <p class="detail-desc" id="d-desc"></p>
-        <div class="skills-section">
-          <div class="skills-label">Skills Developed</div>
-          <div class="skill-bar" id="d-skills"></div>
-        </div>
-        <div class="detail-split">
-          <div class="pane-box" id="pane-media">
-            <h4 class="pane-title" id="d-media-title">Project Media</h4>
-            <div class="media-scroll" id="d-media"></div>
+        <div class="skill-group">
+          <h3>Programming & Electronics</h3>
+          <div class="tag-container">
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">Java</span>
+            <span class="tag">GitHub (Repo Management)</span>
+            <span class="tag">Sensor Integration</span>
+            <span class="tag">Circuitry/PCB</span>
           </div>
-          <div class="pane-box" id="pane-tech">
-            <h4 class="pane-title">Technical Details</h4>
-            <div class="tech-body">
-              <ul id="d-tech"></ul>
-            </div>
+        </div>
+        <div class="skill-group">
+          <h3>Robotics</h3>
+          <div class="tag-container">
+            <span class="tag">ROS2 Nodes</span>
+            <span class="tag">Simulations</span>
+            <span class="tag">Computer Vision (OpenCV)</span>
+            <span class="tag">Kinematics</span>
+            <span class="tag">Controls (PID, Odometry)</span>
+            <span class="tag">Signal Filtering</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel" id="panel-info" role="tabpanel">
-      <div class="card glide left">
-        <h2>Contact</h2>
-        <div class="contact">
-          <div><strong>Personal Email</strong><a href="mailto:pranavktrip@gmail.com">pranavktrip@gmail.com</a></div>
-          <div><strong>School Email</strong><a href="mailto:pranav_trip@berkeley.edu">pranav_trip@berkeley.edu</a></div>
-          <div><strong>LinkedIn</strong><a href="https://linkedin.com/in/pranav-trip" target="_blank" rel="noopener">linkedin.com/in/pranav-trip</a></div>
-          <div><strong>Address</strong><span>2650 Durant Ave, Berkeley, CA</span></div>
+  <!-- PROJECTS -->
+  <main class="container">
+    <div class="projects-header">
+      <h2>Engineering Projects</h2>
+    </div>
+
+    <!-- 1. Frostbyte Technologies -->
+    <article class="project-card">
+      <div class="project-info">
+        <h3>Frostbyte Technologies</h3>
+        <p class="project-role">Co-Founder | June 2024 – Present</p>
+        <ul class="project-bullets">
+          <p> I created Frostbyte Technologies to develop an autonomous robot to clear snow ice and ice from sidewalks, with the goal of improving pedestrian safety in my community during the winter.</p><br>
+          <p> The design includes 6 main components:</p><br>
+          <li> A high-torque, 4-motor drivetrain with traction wheels from a snow blower and custom-designed hubs for mounting. ~1.5x2 feet, compact and maneuverable even in tight spaces.</li>
+          <li> A 2-foot plow with a double-funnel shape to push snow off to the sides. It also contains passive wheels for slight clearance off the ground.</li>
+          <li> A ~10 L tank to hold calcium chloride pellets for de-icing, with a motorized dispensing mechanism at the bottom. Capable of covering 400+ square feet.</li>
+          <li> An electronics casing for our battery, voltage converters, microcontroller, and other components. Fully enclosed and sealed to ensure protection against water and weather.</li>
+          <li> A mount for the camera which will enable obstacle avoidance through built-in obstacle detection features. Currently working on making this system more robust for outdoor use.</li>
+        </ul>
+      </div>
+      <div class="project-media">
+        <!-- Prominent Full-Width V3 Design Image -->
+        <div class="media-container">
+          <img src="V3 Design.png" alt="Frostbyte V3 Design">
+          <div class="image-caption">V3 - Sheet Metal Design (Physical Prototype Coming in 1 month)</div>
+        </div>
+        <!-- Side-by-Side Row for the Two Previous Images -->
+        <div class="media-row">
+          <div class="media-container">
+            <img src="Frostbyte CAD Assembly Diagram.jpg" alt="Frostbyte CAD Assembly Diagram">
+            <div class="image-caption">Full CAD Assembly</div>
+          </div>
+          <div class="media-container">
+            <img src="Frostbyte Physical Prototype.jpg" alt="Frostbyte Physical Prototype">
+            <div class="image-caption">Fabricated Prototype</div>
+          </div>
         </div>
       </div>
-      <div class="card glide right">
-        <h2>Resume</h2>
-        <div class="actions" style="margin-bottom:1.75rem">
-          <a class="btn" href="Resume.pdf" target="_blank" rel="noopener">View in Browser</a>
-          <a class="btn alt" href="Resume.pdf" download>Download PDF</a>
-        </div>
-        <iframe class="frame" src="Resume.pdf" title="Pranav Tripathi Resume"></iframe>
-      </div>
-    </section>
+    </article>
 
-    <footer>Built by Google Gemini</footer>
+    <!-- 2. D&Y Nexus Labs -->
+    <article class="project-card">
+      <div class="project-info">
+        <h3>D&Y Nexus Labs</h3>
+        <p class="project-role">Engineering Consultant | August 2026 – Present</p>
+        <ul class="project-bullets">
+          <p> I am consulting the Berkeley-based startup D&Y Nexus Labs to design and maufacture an automated methane flux monitoring system with IP54 Water Resistance. This product elimates the need for laborious and hazarous manual gas sampling in remote locations.</p><br>
+          <p> The chamber lid is an dome printed from ASA, a UV and weather-resistant material. It contains slots along the circumference for a strap clamp to secure it against the chamber body and compress the gasket. The gasket is machined from 50 Shore A Neoprene, a moderately rigid material for a strong and reliable seal.</p><br>
+          <p> The inside of the chamber is hollow to allow methane build-up, and includes methane, CO2, humidity, & temp sensors. These sensors connect to a control box for methane calculations and transmits data to an IoT server for remote monitoring.</p><br>
+          <p> Alongside the design, I maintained a detailed BOM and optimized materials/manufacturing methods for cost, and led physics analysis and documentation of our design choices.</p><br>
+        </ul>
+      </div>
+      <div class="project-media">
+        <div class="media-row">
+          <div class="media-container">
+            <img src="DY CAD.png" alt="Methane Flux Module CAD Design">
+            <div class="image-caption">Methane Flux Module CAD Design</div>
+          </div>
+          <div class="media-container">
+            <img src="DY Cross Section.png" alt="Cross Section of Chamber, Gasket, and Lid">
+            <div class="image-caption">Cross Section of Chamber, Gasket, and Lid</div>
+          </div>
+        </div>
+        <div class="placeholder-box" style="height: 250px;">
+          Physical model coming in 2-3 weeks!
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Engineering Solutions @ Berkeley -->
+    <article class="project-card">
+      <div class="project-info">
+        <h3>Engineering Solutions @ Berkeley</h3>
+        <p class="project-role">Technical Member | August 2026 – September 2026</p>
+        <ul class="project-bullets">
+          <p> I am a member of Engineering Solutions @ Berkeley, working on end-to-end product development through real-world engineeirng practices. For my first project I developed Crank N' Clean, a mechanical water filter for emergency zones & remote areas with no electricity or pressurized water sources.</p><br>
+          <p> The design contains several unique mechanical features:</p><br>
+          <li> A driving shaft with 3 methods of power input: a hand crank for manual input, a 1/2" pitch sprocket for bikes or external cranks, and a 5/8" hex shaft extrusion for a drill or other electronic input.</li>
+          <li> A 1:2 gear ratio to dual-lobed cams that compress the pump chamber and create suction. Displaces ~0.46 cb. liters per rotation, for a throughput of 14+ liters/min.</li>
+          <li> A pump chamber with a 5" santoprene diaphragm driven by the cams, and one-way ball valves to create suction and pressurize the water</li>
+          <li> A two-stage filter system (10 micron, 0.2 micron) to eliminate >98% of particles and pathogens, and an integrated backwash sysetm to clean the device and prolong its lifetime.</li>
+          <li> A torsion spring that winds and stores power, and continues to operate the pump for 5+ minutes after external power input ends (for an output of 70+ liters).</li>
+        </ul>
+      </div>
+      <div class="project-media">
+        <div class="media-container">
+          <img src="Pump External.png" alt="Crank N Clean Filter Assembly">
+          <div class="image-caption">Crank N' Clean Outer Enclosure & Ergonomic Casing CAD</div>
+        </div>
+        <div class="media-container">
+          <img src="Pump Internal.jpg" alt="Internal Drive Mechanism CAD">
+          <div class="image-caption">Internal Gear Train, Bearings, & Drive Shaft Detail</div>
+        </div>
+      </div>
+    </article>
   </main>
 
-  <script>
-    const PROJECTS = [
-      {
-        id:'frostbyte',
-        title:'Frostbyte',
-        role:'Co-Founder',
-        short:'Sidewalk Ice Removal Robot',
-        desc:'Autonomous robot designed to clear snow and ice from sidewalks to improve pedestrian safety.',
-        thumb:'V3.png',
-        skills:['3D Modelling', 'Modular Design', 'Rapid Prototyping','Simulation & Validation', 'Autonomous Controls'],
-        media:[
-          { type:'img', files:['V3.png'], caption:'V3 Metal Design (Physical Prototype Coming Soon!)' },
-          { type:'img', files:['V2.jpg'], caption:'V2 Physical Prototype (3D Printed)' },
-          { type:'img', files:['FEA.webp'], caption:'V3 Chassis FEA Results' },
-          { type:'img', files:['TopOpt.png'], caption:'V3 Topology Optimization Results' },
-          { type:'vid', files:['Plow Sim 1.mov','Plow Sim 2.mov'], caption:'Plow Geometry Simulation' },
-          { type:'vid', files:['Drivetrain.mov'], caption:'Drivetrain Traction Testing' },
-          { type:'vid', files:['Nav Sim.mp4'], caption:'GPS & LiDAR Navigation Testing' }
-        ],
-        tech:[
-          'Designed a custom four-wheel drive, modular plow (two modes for sidewalks and driveways), a salt tank actuated by an electromagnet with 1200+ sq. ft. coverage, and waterproof electronics housing',
-          'Used Fusion360 FEA and Topology simulations to determine thickness and mounting of structural metal and areas to reduce weight through pocketing',
-          'Assisted with the tuning and setup of Genesis MPM simulations to validate plow geometry and test for slipping or stalling',
-          'Created WeBots environment to test navigation software, currently working on GPS path tracking and LiDAR SLAM'
-        ]
-      },
-      {
-        id:'hand',
-        title:'QUAD Robotic Hand',
-        role:'Undergraduate Researcher',
-        short:'11 DoF Dextrous Robotic Hand',
-        desc:'Underactuated 11 DoF robotic hand developed under the UC Berkeley Embodied Dexterity Group.',
-        thumb:'Hand.png',
-        skills:['DFMA', 'Rapid Prototyping', 'Precision Machining', 'Robot Kinematics'],
-        media:[
-          { type:'img', files:['Hand.png'], caption:'Full Hand Prototype' },
-          { type:'img', files:['3D Hand.png'], caption:'2D Linkage 3D-Print Prototype' },
-          { type:'img', files:['Hand Laser.png','Hand Laser 2.png'], caption:'2D Linkage Laser-Cut Prototype' },
-          { type:'img', files:['Hand FEA 1.png','Hand FEA 2.png'], caption:'2D Linkage Stress Concentrations' }
-        ],
-        tech:[
-          'Designed an asymmetric underactuated linkage system that gives the middle and ring fingers 4 degrees of freedom from one servo',
-          'Adapted the underactuated linkage and index finger abduction linkage to use 2D machined internals for greater strength, less slop, and faster manufacturing than FDM',
-          'Used Fusion360 FEA simulations to optimize linkage thickness to thin the palm profile and address FDM failure points'
-        ]
-      },
-      {
-        id:'nexus',
-        title:'Nexus Labs',
-        role:'Mechanical Engineering Consultant',
-        short:'Methane Flux Chamber',
-        desc:'Autonomous methane flux detection chamber developed for safe and continuous methane emission monitoring.',
-        thumb:'Chamber 1.png',
-        skills:['Materials Optimization & Waterproofing','Thermal Validation', 'Sensor Integration', 'Technical Documentation'],
-        media:[
-          { type:'img', files:['Chamber 1.png','Chamber 2.png'], caption:'Full Chamber Design' },
-          { type:'img', files:['Machining.png'], caption:'Dome Machining on Manual Mill' },
-          { type:'img', files:['Assembly.png'], caption:'Assembly Work Session' },
-          { type:'img', files:['Delivery.png'], caption:'Final Presentation and Product Delivery' }
-        ],
-        tech:[
-          'Built a new methane flux detection chamber upon the client\'s existing 16" PVC chamber body',
-          'Machined a transparent acrylic dome to serve as the chamber lid, with pressure equalization to mitigate temp variations up to 30 degrees',
-          'Added a clamping attachment with an EPDM gasket for IPX5 waterproofing and validated the clamping force',
-          'Optimized material choice (ASA filament, silicone sealants, etc.) to maintain budget within $400'
-        ]
-      },
-      {
-        id:'kineticad',
-        title:'KinetiCAD',
-        role:'CAD & CAM Intern',
-        short:'AI CAD/CAM Software',
-        desc:'AI CAD & CAM software for automation of part generation, technical drawings, and precision machining.',
-        thumb:'AI.png',
-        nda:true,
-        skills:['Precision Machining', 'G-Code Generation & Validation','Technical Drawings (GD&T)','DFMA'],
-        media:[
-          { type:'img', files:['Training.png'], caption:'Tool for Training Data' },
-          { type:'img', files:['AI.png'], caption:'Custom CAD editor with AI Chatbot' },
-          { type:'img', files:['Drawing.png'], caption:'Part Drawing Generator' }
-        ],
-        tech:[
-          'Created accurate training data for G-code generation by finding common inconsistencies across plans (e.g. drill cycles, tool diameters), improving accuracy to 96%',
-          'Advised software team on optimizing features like fillets and pockets for machining in STEP generation tool for users',
-          'Collaborated on system for part drawing generation with accurate dimensioning, datums, and callouts for non-technical users'
-        ]
-      },
-      {
-        id:'bu',
-        title:'Boston University Robotics Lab',
-        role:'Mechanical Engineering Intern',
-        short:'Visual Navigation Algorithm',
-        desc:'Autonomous path following and course correction via optical flow of environmental features.',
-        thumb:'Navigation.png',
-        skills:['ROS2 Pipeline','Computer Vision','Data Filtering', 'Autonomous Controls'],
-        media:[
-          { type:'vid', files:['Navigation.mov'], caption:'Curved-Path Course Correction and Navigation' },
-          { type:'img', files:['Poster 1.jpg'], caption:'Simulated Control Field and Real-Life Feature Tracking' },
-          { type:'img', files:['Poster 2.jpg'], caption:'Optical Flow Calculations and Filtering' },
-	  { type:'img', files:['Symposium.png'], caption:'Presenting Work at Boston University Symposium' }
-        ],
-        tech:[
-          'Created an algorithm capable of following complex path within 12% of the centerline using no feedback besides visual input from a camera',
-          'Used OpenCV, camera projections and inverse kinematics to gather the optical flow of features on a path, with Gaussian and MAD filtering to reduce noise in the data',
-          'Developed a ROS2 control pipeline to produce PID heading correction signals in real time'
-        ]
-      },
-      {
-        id:'ivy',
-        title:'IVY Robotics',
-        role:'Robotics Engineering Intern',
-        short:'Parametric Robot Arm Generator',
-        desc:'Parametric CAD generator for custom, ready-to-assemble robot arms.',
-        thumb:'Generator 1.png',
-        nda:true,
-        skills:['Parametric CAD Modelling','Robot Kinematics','Modular Design', 'Python Scripting'],
-        media:[
-          { type:'img', files:['Screwdriver 1.png','Screwdriver 2.png'], caption:'Screwdriver End Effector' },
-          { type:'img', files:['Generator 1.png','Generator 2.png'], caption:'Automated Arm Generation Pipeline' }
-        ],
-        tech:[
-          'Designed and tested two parametric, customizable end effectors; one for assembly automation that can hold screwdrivers and screws from M3-M12, and one for lab automation that can dispense 40 pipette samples per minute',
-          'Programmed a palletizing arm Python script that takes user input for expected loads up to 5 kilograms, 3-5 degrees of freedom, and the required range of motion',
-          'Engineered script to output both STEP and DXF exports within 2 minutes so that users can easily laser cut necessary parts and assemble the arm'
-        ]
-      },
-      {
-        id:'lwtech',
-        title:'Lake Washington Institute of Technology',
-        role:'Undergraduate Researcher',
-        short:'Optimized Pathfinding Algorithm',
-        desc:'Optimized shortest-path algorithms developed under the LW Tech Math Department.',
-        thumb:'Efficiency.png',
-        skills:['Autonomous Pathfinding','Data Structures','Efficiency & Benchmarking'],
-        media:[
-          { type:'vid', files:['Pathfinding.mp4'], caption:'Search Algorithm Speed Comparison' },
-          { type:'img', files:['Efficiency.png'], caption:'Efficiency Comparisons' },
-          { type:'img', files:['Math Presentation.png'], caption:'Presenting Work at Edmonds Math Conference' }
-        ],
-        tech:[
-          'Created interactive python simulations of popular shortest-path algorithms Dijkstra\'s and A*',
-          'Ideated and developed novel algorithm, "Convergent Bidirectional A*," which runs A* from both ends of a search and draws the two ends closer together',
-          'Analyzed the performance of each algorithm, with our novel algorithm consistently performing more than 50% more efficiently than A*',
-          'Presented findings at three major Seattle-area math conferences, including UW Undergrad Research Symposium'
-        ]
-      },
-      {
-        id:'ucb-turbine',
-        title:'UC Berkeley Engineering 26',
-        role:'Student',
-        short:'Truss-Tower Wind Turbine',
-        desc:'Truss-tower wind turbine tested for stiffness and power generation in UCB Engin 26 course.',
-        thumb:'Tower.png',
-        skills:['3D Modelling', 'Simulation & Validation','Performance Analysis', 'Technical Documentation'],
-        media:[
-          { type:'img', files:['Tower.png'], caption:'Truss-Tower Assembly' },
-          { type:'img', files:['Testing.png'], caption:'Power Testing Setup' },
-          { type:'img', files:['Power.png'], caption:'Power Generation Graph' },
-          { type:'img', files:['Tower FEA.png'], caption:'Tower FEA Simulation Results' }
-        ],
-        tech:[
-          'Worked with team of 6 to research, design, and test a truss-tower wind turbine',
-          'Developed turbine mount with 15 degree angle of attack and 7.5 degree angle of twist, and tower with diagonal truss supports & central pillar for high stiffness within 17 cubic inch limit',
-          'Conducted SolidWorks FEA simulations to validate strength of tower under 5 lb loads',
-          'Tested and graphed results from power generation and stiffness testing, and wrote 20-page report detailing development and findings'
-        ]
-      }
-    ];
+  <main class="container">
+    <div class="projects-header">
+      <h2>Research Projects</h2>
+    </div>
 
-    const themeBtn = document.getElementById('theme-toggle');
-    function applyTheme(theme) {
-      const isDark = theme === 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      themeBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    }
-    applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
-    themeBtn.addEventListener('click', () => {
-      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-
-    const TABS = new Set(['home','projects','info']);
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const bar = document.getElementById('bar');
-    const shot = document.getElementById('shot');
-    const detail = document.getElementById('detail');
-    const mediaScroll = document.getElementById('d-media');
-
-    addEventListener('scroll', () => {
-      const d = document.documentElement, max = d.scrollHeight - d.clientHeight, y = d.scrollTop;
-      bar.style.width = `${max ? (y / max) * 100 : 0}%`;
-      if (!reduced) shot.style.setProperty('--py', `${Math.min(y * .04, 26).toFixed(1)}px`);
-    }, { passive: true });
-
-    function replayGlides(id) {
-      document.querySelectorAll(`#${id} .glide`).forEach((el, i) => {
-        el.classList.remove('in');
-        void el.offsetWidth;
-        setTimeout(() => el.classList.add('in'), i * 75);
-      });
-    }
-
-    function setTab(name, syncHash = true) {
-      const tab = TABS.has(name) ? name : 'home';
-      document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
-      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${tab}`));
-      if (syncHash && location.hash !== `#${tab}`) history.replaceState(null, '', `#${tab}`);
-      scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-      replayGlides(`panel-${tab}`);
-    }
-
-    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
-    addEventListener('hashchange', () => setTab(location.hash.slice(1), false));
-
-    const fallbackHtml = (src) => `<div class="fallback">[ Missing: ${src} ]</div>`;
-    const bubbles = document.getElementById('bubbles');
-    bubbles.innerHTML = PROJECTS.map((p) => `
-      <button class="bubble" type="button" data-id="${p.id}">
-        <div class="bubble-media">
-          <img src="${p.thumb}" alt="${p.title}" loading="lazy" onerror="this.outerHTML=fallbackHtml('${p.thumb}')">
+    <!-- 1. Embodied Dexterity Group -->
+    <article class="project-card">
+      <div class="project-info">
+        <h3>Embodied Dexterity Group</h3>
+        <p class="project-role">Undergraduate Design Lead | August 2025 – Present</p>
+        <ul class="project-bullets">
+          <p> I am a member of the Embodied Dexterity Group, working as the undergraduate design lead on the QUAD Hand sponsored by General Motors - an 11 DoF/8DoA robotic hand being developed for generalized dextrous object manipulation.</p><br>
+          <p> My main focus on this project is on optimizing the design of several linkages for a combination of greater strength and dexterity, as well as robust large-scale manufacturing. </p><br>
+          <p> I reinforced linkages in the thumb and pointer finger that use QDD servos for high dexterity and precise control, while fitting in space contraints. I am also developing a novel assymetric linkage between the middle and ring fingers that allows both simulatenousl and independent actuation by decoupling when grasping non-uniform objects.</p><br>
+          <p> A key contribution of my work was DFM and DFA, switching from complex 3D-printed linkages to simplified 2D geometries for machining. The machined internals provide greater strength and precision along with simpler manufacturing.</p><br>
+          <p> Another important consideration was the kinematic constraints of the hand. Given key states that the hand needed to obtain, I used basic rigid-body kinematic equations to determine the geometries of various internal linkages. One example of this is the ring finger abduction joint, which use the relative motion of the ring finger when it decouples from the middle finger to make it curl inwards and provide a stronger grip.</p>
+        </ul>
+      </div>
+      <div class="project-media">
+        <!-- Side-by-side row for CAD model and Physical photo -->
+        <div class="media-row">
+          <div class="media-container">
+            <img src="Hand CAD.jpg" alt="11 DoF Robotic Hand Visual">
+            <div class="image-caption">QUAD Hand CAD Model</div>
+          </div>
+          <div class="media-container">
+            <img src="Physical Hand.png" alt="Hand Model">
+            <div class="image-caption">Physical Hand Model</div>
+          </div>
         </div>
-        <div class="bubble-b"><span class="bubble-t">${p.title}</span><span class="bubble-s">${p.short}</span></div>
-      </button>`).join('');
 
-    function renderMediaItem(item, projectTitle) {
-      const cols = item.files.length === 3 ? 'cols-3' : item.files.length === 2 ? 'cols-2' : '';
-      const elements = item.files.map((file, idx) => {
-        const label = `${item.caption} (${idx + 1} of ${item.files.length})`;
-        if (item.type === 'vid') {
-          return `<video src="${file}" controls preload="metadata" aria-label="${projectTitle} - ${label}"></video>`;
-        }
-        return `<img src="${file}" alt="${projectTitle} - ${label}" onerror="this.outerHTML=fallbackHtml('${file}')">`;
-      }).join('');
+        <!-- Full-width image below -->
+        <div class="media-container">
+          <img src="Hand Linkage.png" alt="Linkage Detail View">
+          <div class="image-caption">Internal 2D Machined Linkages & Coupling Mechanism</div>
+        </div>
+      </div>
+    </article>
 
-      const body = cols
-        ? `<div class="mgroup ${cols}">${elements}</div>`
-        : elements;
+    <!-- 2. Boston University Robotics Lab -->
+    <article class="project-card">
+      <div class="project-info">
+        <h3>Boston University Robotics Lab</h3>
+        <p class="project-role">Mechanical Engineering Intern | June 2025 – August 2025</p>
+        <ul class="project-bullets">
+          <p> I spent a summer interning at the Boston University Robotics Lab, conducting my research project "Autonomous Path-Following via Optical Flow of Environmental Features" which aims to enable autonomous navigation and course-correction using solely visual input from a camera. My project entailed research/calculations, simulations, and finally to real-world testing.</p><br>
+          <li> I began by researching inverse-kinematics and camera projections, to obtain the relative position of a device from points in the environment.</li>
+          <li> I coded Python simulations using Numpy and Matplotlib to calculate the velocity of points on a path relative to a moving device, and used this to course-correct. I also applied this to non-linear paths, successfully adjusting to curves and bends.</li>
+          <li> For physical testing, I obtained the optical flow of AprilTags along a path boundary using OpenCV. I also created a mask to track points selectively and exclude extreme velocities.</li>
+          <li> To smoothen the correction I a Gaussian kernel for normalization, a min-max algorithm for compression, and a MAD outlier filter.</li>
+          <li> Ultimately my algorithm succesfully navigated paths with <18% deviation from the centerline under my testing parameters.</li>
+        </ul>
+      </div>
+      <div class="project-media">
+        <div class="media-container">
+          <img src="BU Calculations.jpg" alt="Optical Flow Velocity Normalization Graphs">
+          <div class="image-caption">Gaussian Normalization & MAD Outlier Filtering Analytics</div>
+        </div>
+        <div class="media-container">
+          <img src="BU Sims.jpg" alt="Drone Tracking Point Simulation">
+          <div class="image-caption">Optical Flow Control Fields & Curved Path Tracking Masks</div>
+        </div>
+      </div>
+    </article>
 
-      return `<div class="mcard">${body}<div class="mcap">${item.caption}</div></div>`;
-    }
+    <!-- 3. Lake Washington Tech Math Dept. -->
+    <article class="project-card">
+      <div class="project-info">
+        <h3>Lake Washington Tech Math Dept.</h3>
+        <p class="project-role">Assistant Researcher | December 2025 – May 2026</p>
+        <ul class="project-bullets">
+          <p> I spent two quarters at the Math Department at the Lake Washington Institute of Technology, working on optimized algorithms for efficient pathfinding via minimal computations.</p><br>
+          <p> I first created  Python simulations of popular shortest-path algorithms Dijkstra's and A* using data structures such as queues and linked lists, and implemented extensions to these algorithms such as Bidirectional A*, which runs A* from both ends of a search for increased efficiency.</p><br>
+          <p> I then developed "Convergent Bidirectoinal A*", which employs Bidirectional A* with additional heuristic parameters, prioritizing paths that draw the ends of the search together and that have more open neighber nodes.My algorithm performed 93% more efficiently than Dijkstra's algorithm and 52% more than A* across dozens of trials.</p><br>
+        </ul>
+      </div>
+      <div class="project-media">
+        <div class="media-container">
+          <img src="Search Algorithms.jpg" alt="Search Algorithm Comparison Plots">
+          <div class="image-caption">Benchmark Matrix: Dijkstra, A*, Bidirectional A*, and Convergent Bidirectional A*</div>
+        </div>
+      </div>
+    </article>
+  </main>
 
-    bubbles.addEventListener('click', (e) => {
-      const b = e.target.closest('.bubble'); if (!b) return;
-      const p = PROJECTS.find((x) => x.id === b.dataset.id); if (!p) return;
-      document.querySelectorAll('.bubble').forEach((x) => x.classList.toggle('active', x === b));
-      document.getElementById('d-title').textContent = p.title;
-      document.getElementById('d-role').textContent = p.role ? `• ${p.role}` : '';
-      document.getElementById('d-desc').textContent = p.desc;
-      document.getElementById('d-skills').innerHTML = p.skills.map((s) => `<span class="skill-pill">${s}</span>`).join('');
-      document.getElementById('d-media-title').innerHTML = p.nda
-        ? `Project Media <span class="skills-label">• Limited (NDA)</span>`
-        : 'Project Media';
-      mediaScroll.innerHTML = p.media.map((item) => renderMediaItem(item, p.title)).join('');
-      document.getElementById('d-tech').innerHTML = p.tech.map((x) => `<li>${x}</li>`).join('');
-      detail.hidden = false;
-      detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-    });
+  <footer>
+    <div class="container">
+      <p>Pranav Tripathi 2026 • Built by Google Gemini</p>
+    </div>
+  </footer>
 
-    const closeDetail = () => {
-      detail.hidden = true;
-      document.querySelectorAll('.bubble').forEach((b) => b.classList.remove('active'));
-      scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-    };
-    document.getElementById('close').addEventListener('click', closeDetail);
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !detail.hidden) closeDetail(); });
-
-    setTab(location.hash.slice(1), false);
-  </script>
 </body>
 </html>
